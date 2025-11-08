@@ -3,3 +3,4 @@ ECHO is on.
    .env
    *.log
    ecommerce.db
+node_modules
