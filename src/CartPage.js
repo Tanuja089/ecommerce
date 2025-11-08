@@ -25,12 +25,12 @@ const CartPage = () => {
                   <div className="card-body d-flex flex-column">
                     {/* Product Image */}
                     <img
-  src={`http://localhost:5000${item.image}`}
-  alt={item.name}
-  className="img-fluid rounded mb-3"
-  style={{ height: '150px', objectFit: 'cover' }}
-  onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/150x150/dee2e6/343a40?text=No+Image'; }}
-/>
+                        src={`http://localhost:5000${item.image}`}
+                        alt={item.name}
+                        className="img-fluid rounded mb-3"
+                        style={{ height: '150px', objectFit: 'cover' }}
+                        onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/150x150/dee2e6/343a40?text=No+Image'; }}
+                      />
                     {/* Product Details */}
                     <h5 className="card-title">{item.name}</h5>
                     <p className="card-text">₹{item.price} x {item.quantity} = ₹{item.price * item.quantity}</p>

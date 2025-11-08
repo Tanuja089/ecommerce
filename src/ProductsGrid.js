@@ -25,7 +25,7 @@ const ProductsGrid = () => {
     };
     fetchProducts();
 
-    // Initial load cleanup for nav
+    //cleanup for nav
     const navItems = document.querySelectorAll(".bottom-nav .nav-item");
     navItems.forEach(item => {
         item.classList.remove("active");
@@ -127,12 +127,12 @@ const ProductsGrid = () => {
                 <div className="card flex-fill shadow-sm border-0">
                 
                   <img
-  src={`http://localhost:5000${product.image}` || "https://placehold.co/250x250/dee2e6/343a40?text=No+Image"}
-  alt={product.name}
-  className="card-img-top"
-  style={{ height: "250px", objectFit: "cover" }}
-  onError={(e) => { e.target.onerror = null; e.target.src="https://placehold.co/250x250/dee2e6/343a40?text=No+Image"; }}
-/>
+                      src={`http://localhost:5000${product.image}` || "https://placehold.co/250x250/dee2e6/343a40?text=No+Image"}
+                      alt={product.name}
+                      className="card-img-top"
+                      style={{ height: "250px", objectFit: "cover" }}
+                      onError={(e) => { e.target.onerror = null; e.target.src="https://placehold.co/250x250/dee2e6/343a40?text=No+Image"; }}
+                    />
 
                   <div className="card-body d-flex flex-column">
                     <h6 className="card-title text-truncate">{product.name}</h6>

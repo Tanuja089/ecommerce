@@ -27,7 +27,7 @@ db.serialize(() => {
   `);
 });
 
-// Mock products (5-10 items)
+// Mock products
 const mockProducts = [
   { id: 1, name: 'Shoes', price: 50, image: '/images/Sandals.jpeg' },
   { id: 2, name: 'Top', price: 30, image: '/images/Top.jpeg' },
@@ -106,7 +106,7 @@ app.post('/api/checkout', (req, res) => {
     items: cartItems
   };
 
-  // Clear cart after checkout (optional)
+  // Clearing cart
   db.run('DELETE FROM cart', [], (err) => {
     if (err) console.error('Error clearing cart:', err);
   });
@@ -114,7 +114,7 @@ app.post('/api/checkout', (req, res) => {
   res.json(receipt);
 });
 
-// Start server
+// Start server again
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
 });

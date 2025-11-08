@@ -31,14 +31,14 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  // Update quantity (simulate via add/remove or custom logic)
+  // Update quantity
   const updateQuantity = async (id, qty) => {
     if (qty <= 0) {
       removeItem(id);
       return;
     }
     try {
-      // For simplicity, remove and re-add (backend doesn't have direct update)
+      // remove and re-add
       await axios.delete(`http://localhost:5000/api/cart/${id}`);
       const item = cart.find(i => i.id === id);
       if (item) await axios.post('http://localhost:5000/api/cart', { productId: item.productId, qty });
@@ -48,7 +48,7 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  // Remove item via API
+  // Remove item - API
   const removeItem = async (id) => {
     try {
       await axios.delete(`http://localhost:5000/api/cart/${id}`);

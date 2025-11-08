@@ -21,17 +21,14 @@ const ProductDetails = () => {
     const { addToCart } = useContext(CartContext);
 
     useEffect(() => {
-        // Mock API call simulation to find the product by ID
+        // Mock API call to find the product by ID
         const foundProduct = MOCK_PRODUCTS_DATA.find(p => p.id === id);
         
         if (foundProduct) {
             setProduct(foundProduct);
         } else {
             console.error(`Product with ID ${id} not found.`);
-        }
-        
-    
-    }, [id]);
+        } }, [id]);
 
     if (!product) return <h3 className="text-center mt-5">Loading...</h3>;
 
@@ -43,11 +40,11 @@ const ProductDetails = () => {
             <div className="row shadow-lg p-4 rounded-lg bg-white">
                 <div className="col-md-6">
                     <img 
-  src={`http://localhost:5000${product.image}`} 
-  alt={product.name} 
-  className="img-fluid rounded"
-  onError={(e) => { e.target.onerror = null; e.target.src="https://placehold.co/400x400/dee2e6/343a40?text=No+Image"; }}
-/>
+                        src={`http://localhost:5000${product.image}`} 
+                        alt={product.name} 
+                        className="img-fluid rounded"
+                        onError={(e) => { e.target.onerror = null; e.target.src="https://placehold.co/400x400/dee2e6/343a40?text=No+Image"; }}
+                        />
                 </div>
                 <div className="col-md-6 d-flex flex-column justify-content-center">
                     <h1 className="fw-bold mb-3">{product.name}</h1>
